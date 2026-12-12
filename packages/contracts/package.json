@@ -1,5 +1,5 @@
 {
-  "name": "cartera-al-dia/contracts",
+  "name": "@cartera-al-dia/contracts",
   "private": true,
   "type": "module",
   "types": "./dist/index.d.ts",
