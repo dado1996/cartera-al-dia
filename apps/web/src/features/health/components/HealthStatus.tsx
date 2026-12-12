@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
-import { getHealth } from "../health.api";
+import { useEffect, useState } from 'react';
+import { getHealth } from '../health.api';
 
 export function HealthStatus() {
-  const [message, setMessage] = useState("Checking API...");
+  const [message, setMessage] = useState('Checking API...');
 
   useEffect(() => {
     let active = true;
@@ -15,7 +15,7 @@ export function HealthStatus() {
       })
       .catch(() => {
         if (active) {
-          setMessage("API unavailable");
+          setMessage('API unavailable');
         }
       });
 

@@ -1,24 +1,24 @@
-import type { FastifyPluginAsync } from "fastify";
-import type { HealthResponse } from "@cartera-al-dia/contracts";
+import type { FastifyPluginAsync } from 'fastify';
+import type { HealthResponse } from '@cartera-al-dia/contracts';
 
 export const healthRoutes: FastifyPluginAsync = async (app) => {
   app.get<{ Reply: HealthResponse }>(
-    "/api/health",
+    '/api/health',
     {
       schema: {
         response: {
           200: {
-            type: "object",
+            type: 'object',
             properties: {
               status: {
-                type: "string",
-                enum: ["ok"],
+                type: 'string',
+                enum: ['ok'],
               },
               timestamp: {
-                type: "string",
+                type: 'string',
               },
             },
-            required: ["status", "timestamp"],
+            required: ['status', 'timestamp'],
             additionalProperties: false,
           },
         },
@@ -26,7 +26,7 @@ export const healthRoutes: FastifyPluginAsync = async (app) => {
     },
     async () => {
       return {
-        status: "ok",
+        status: 'ok',
         timestamp: new Date().toISOString(),
       };
     },

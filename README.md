@@ -376,7 +376,7 @@ Encourages explicit separation between runtime imports and type-only imports.
 For example:
 
 ```typescript
-import type { HealthResponse } from "@acme/contracts";
+import type { HealthResponse } from '@acme/contracts';
 ```
 
 This import is removed during JavaScript compilation.
@@ -465,7 +465,7 @@ Notice that relative imports in the backend will use `.js` extensions even thoug
 For example:
 
 ```typescript
-import { buildApp } from "./app.js";
+import { buildApp } from './app.js';
 ```
 
 This is the correct convention for this Node.js ESM compilation setup.
@@ -504,7 +504,7 @@ Create `packages/contracts/src/index.ts`:
 
 ```typescript
 export interface HealthResponse {
-  status: "ok";
+  status: 'ok';
   timestamp: string;
 }
 ```
@@ -516,13 +516,13 @@ Both applications can consume this type.
 Backend:
 
 ```typescript
-import type { HealthResponse } from "@acme/contracts";
+import type { HealthResponse } from '@acme/contracts';
 ```
 
 Frontend:
 
 ```typescript
-import type { HealthResponse } from "@acme/contracts";
+import type { HealthResponse } from '@acme/contracts';
 ```
 
 Do not use this package as a dumping ground for miscellaneous utilities.
@@ -585,27 +585,27 @@ Do not introduce all these layers merely to satisfy a folder structure. Add them
 Create `apps/api/src/modules/health/health.routes.ts`:
 
 ```typescript
-import type { FastifyPluginAsync } from "fastify";
-import type { HealthResponse } from "@acme/contracts";
+import type { FastifyPluginAsync } from 'fastify';
+import type { HealthResponse } from '@acme/contracts';
 
 export const healthRoutes: FastifyPluginAsync = async (app) => {
   app.get<{ Reply: HealthResponse }>(
-    "/api/health",
+    '/api/health',
     {
       schema: {
         response: {
           200: {
-            type: "object",
+            type: 'object',
             properties: {
               status: {
-                type: "string",
-                enum: ["ok"],
+                type: 'string',
+                enum: ['ok'],
               },
               timestamp: {
-                type: "string",
+                type: 'string',
               },
             },
-            required: ["status", "timestamp"],
+            required: ['status', 'timestamp'],
             additionalProperties: false,
           },
         },
@@ -613,7 +613,7 @@ export const healthRoutes: FastifyPluginAsync = async (app) => {
     },
     async () => {
       return {
-        status: "ok",
+        status: 'ok',
         timestamp: new Date().toISOString(),
       };
     },
@@ -628,16 +628,16 @@ This provides runtime response serialization and complements TypeScript's compil
 Create `apps/api/src/app.ts`:
 
 ```typescript
-import Fastify from "fastify";
-import { healthRoutes } from "./modules/health/health.routes.js";
+import Fastify from 'fastify';
+import { healthRoutes } from './modules/health/health.routes.js';
 
 export function buildApp() {
   const app = Fastify({
     logger:
-      process.env.NODE_ENV === "test"
+      process.env.NODE_ENV === 'test'
         ? false
         : {
-            level: process.env.LOG_LEVEL ?? "info",
+            level: process.env.LOG_LEVEL ?? 'info',
           },
   });
 
@@ -659,12 +659,12 @@ This makes it possible to:
 Create `apps/api/src/server.ts`:
 
 ```typescript
-import { buildApp } from "./app.js";
+import { buildApp } from './app.js';
 
 const app = buildApp();
 
-const port = Number(process.env.PORT ?? "3000");
-const host = process.env.HOST ?? "127.0.0.1";
+const port = Number(process.env.PORT ?? '3000');
+const host = process.env.HOST ?? '127.0.0.1';
 
 try {
   await app.listen({ port, host });
@@ -717,10 +717,10 @@ The frontend should follow a similar principle to the backend: keep functionalit
 Create `apps/web/src/features/health/health.api.ts`:
 
 ```typescript
-import type { HealthResponse } from "@acme/contracts";
+import type { HealthResponse } from '@acme/contracts';
 
 export async function getHealth(): Promise<HealthResponse> {
-  const response = await fetch("/api/health");
+  const response = await fetch('/api/health');
 
   if (!response.ok) {
     throw new Error(`Health check failed: ${response.status}`);
@@ -737,11 +737,11 @@ For production applications, consider runtime validation of external JSON respon
 Create `apps/web/src/features/health/components/HealthStatus.tsx`:
 
 ```tsx
-import { useEffect, useState } from "react";
-import { getHealth } from "../health.api.js";
+import { useEffect, useState } from 'react';
+import { getHealth } from '../health.api.js';
 
 export function HealthStatus() {
-  const [message, setMessage] = useState("Checking API...");
+  const [message, setMessage] = useState('Checking API...');
 
   useEffect(() => {
     let active = true;
@@ -754,7 +754,7 @@ export function HealthStatus() {
       })
       .catch(() => {
         if (active) {
-          setMessage("API unavailable");
+          setMessage('API unavailable');
         }
       });
 
@@ -770,7 +770,7 @@ export function HealthStatus() {
 Create `apps/web/src/App.tsx`:
 
 ```tsx
-import { HealthStatus } from "./features/health/components/HealthStatus";
+import { HealthStatus } from './features/health/components/HealthStatus';
 
 export function App() {
   return (
@@ -785,14 +785,14 @@ export function App() {
 Create `apps/web/src/main.tsx`:
 
 ```tsx
-import { createRoot } from "react-dom/client";
-import { App } from "./App";
-import "./styles.css";
+import { createRoot } from 'react-dom/client';
+import { App } from './App';
+import './styles.css';
 
-const container = document.getElementById("root");
+const container = document.getElementById('root');
 
 if (!container) {
-  throw new Error("Root element not found");
+  throw new Error('Root element not found');
 }
 
 createRoot(container).render(<App />);
@@ -824,29 +824,29 @@ Create `apps/web/index.html`:
 Create `apps/web/vite.config.ts`:
 
 ```typescript
-import { defineConfig } from "vitest/config";
-import react from "@vitejs/plugin-react";
+import { defineConfig } from 'vitest/config';
+import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
 
   server: {
-    host: "0.0.0.0",
+    host: '0.0.0.0',
     port: 5173,
     strictPort: true,
 
     proxy: {
-      "/api": {
-        target: "http://127.0.0.1:3000",
+      '/api': {
+        target: 'http://127.0.0.1:3000',
         changeOrigin: true,
       },
     },
   },
 
   test: {
-    environment: "jsdom",
-    setupFiles: "./src/test/setup.ts",
-    include: ["src/**/*.test.{ts,tsx}"],
+    environment: 'jsdom',
+    setupFiles: './src/test/setup.ts',
+    include: ['src/**/*.test.{ts,tsx}'],
   },
 });
 ```
@@ -856,7 +856,7 @@ The proxy is important.
 When the frontend makes a request to:
 
 ```typescript
-fetch("/api/health");
+fetch('/api/health');
 ```
 
 Vite forwards that request to:
@@ -998,19 +998,14 @@ ESLint will be responsible for detecting coding problems and enforcing selected 
 Create `eslint.config.mjs` at the repository root:
 
 ```javascript
-import js from "@eslint/js";
-import globals from "globals";
-import tseslint from "typescript-eslint";
-import reactHooks from "eslint-plugin-react-hooks";
+import js from '@eslint/js';
+import globals from 'globals';
+import tseslint from 'typescript-eslint';
+import reactHooks from 'eslint-plugin-react-hooks';
 
 export default tseslint.config(
   {
-    ignores: [
-      "**/node_modules/**",
-      "**/dist/**",
-      "**/coverage/**",
-      ".turbo/**",
-    ],
+    ignores: ['**/node_modules/**', '**/dist/**', '**/coverage/**', '.turbo/**'],
   },
 
   js.configs.recommended,
@@ -1018,30 +1013,30 @@ export default tseslint.config(
   ...tseslint.configs.recommended,
 
   {
-    files: ["**/*.config.{js,mjs,cjs,ts}", "eslint.config.mjs"],
+    files: ['**/*.config.{js,mjs,cjs,ts}', 'eslint.config.mjs'],
     languageOptions: {
       globals: globals.node,
     },
   },
 
   {
-    files: ["apps/api/**/*.ts", "packages/contracts/**/*.ts"],
+    files: ['apps/api/**/*.ts', 'packages/contracts/**/*.ts'],
     languageOptions: {
       globals: globals.node,
     },
   },
 
   {
-    files: ["apps/web/**/*.{ts,tsx}"],
+    files: ['apps/web/**/*.{ts,tsx}'],
     languageOptions: {
       globals: globals.browser,
     },
     plugins: {
-      "react-hooks": reactHooks,
+      'react-hooks': reactHooks,
     },
     rules: {
-      "react-hooks/rules-of-hooks": "error",
-      "react-hooks/exhaustive-deps": "warn",
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/exhaustive-deps': 'warn',
     },
   },
 );
@@ -1065,7 +1060,7 @@ Create `prettier.config.mjs`:
 export default {
   semi: true,
   singleQuote: true,
-  trailingComma: "all",
+  trailingComma: 'all',
   printWidth: 100,
 };
 ```
@@ -1109,12 +1104,12 @@ These are separate quality checks and should remain separate.
 Create `apps/api/vitest.config.ts`:
 
 ```typescript
-import { defineConfig } from "vitest/config";
+import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
   test: {
-    environment: "node",
-    include: ["src/**/*.test.ts"],
+    environment: 'node',
+    include: ['src/**/*.test.ts'],
     clearMocks: true,
   },
 });
@@ -1123,24 +1118,24 @@ export default defineConfig({
 Create `apps/api/src/modules/health/health.routes.test.ts`:
 
 ```typescript
-import { describe, expect, it } from "vitest";
-import { buildApp } from "../../app.js";
+import { describe, expect, it } from 'vitest';
+import { buildApp } from '../../app.js';
 
-describe("GET /api/health", () => {
-  it("should return a successful health response", async () => {
+describe('GET /api/health', () => {
+  it('should return a successful health response', async () => {
     const app = buildApp();
 
     try {
       const response = await app.inject({
-        method: "GET",
-        url: "/api/health",
+        method: 'GET',
+        url: '/api/health',
       });
 
       expect(response.statusCode).toBe(200);
 
       expect(response.json()).toEqual(
         expect.objectContaining({
-          status: "ok",
+          status: 'ok',
         }),
       );
     } finally {
@@ -1178,26 +1173,26 @@ For more complex applications, separate tests into:
 Create `apps/web/src/test/setup.ts`:
 
 ```typescript
-import "@testing-library/jest-dom/vitest";
+import '@testing-library/jest-dom/vitest';
 ```
 
 Create `apps/web/src/App.test.tsx`:
 
 ```tsx
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { render, screen } from "@testing-library/react";
-import { App } from "./App";
+import { render, screen } from '@testing-library/react';
+import { App } from './App';
 
-describe("App", () => {
+describe('App', () => {
   beforeEach(() => {
     vi.stubGlobal(
-      "fetch",
+      'fetch',
       vi.fn().mockResolvedValue({
         ok: true,
         json: async () => ({
-          status: "ok",
-          timestamp: "2026-12-08T12:00:00.000Z",
+          status: 'ok',
+          timestamp: '2026-12-08T12:00:00.000Z',
         }),
       }),
     );
@@ -1207,20 +1202,20 @@ describe("App", () => {
     vi.unstubAllGlobals();
   });
 
-  it("renders the application heading", () => {
+  it('renders the application heading', () => {
     render(<App />);
 
     expect(
-      screen.getByRole("heading", {
-        name: "Monorepo Starter",
+      screen.getByRole('heading', {
+        name: 'Monorepo Starter',
       }),
     ).toBeInTheDocument();
   });
 
-  it("displays the API health status", async () => {
+  it('displays the API health status', async () => {
     render(<App />);
 
-    expect(await screen.findByRole("status")).toHaveTextContent("API: ok");
+    expect(await screen.findByRole('status')).toHaveTextContent('API: ok');
   });
 });
 ```
@@ -1439,14 +1434,14 @@ services:
       HOST: 0.0.0.0
 
     expose:
-      - "3000"
+      - '3000'
 
     healthcheck:
       test:
         [
-          "CMD",
-          "node",
-          "-e",
+          'CMD',
+          'node',
+          '-e',
           "fetch('http://127.0.0.1:3000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))",
         ]
       interval: 10s
@@ -1460,7 +1455,7 @@ services:
       dockerfile: apps/web/Dockerfile
 
     ports:
-      - "8080:80"
+      - '8080:80'
 
     depends_on:
       api:
