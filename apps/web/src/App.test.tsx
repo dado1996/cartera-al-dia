@@ -1,17 +1,17 @@
-import { describe, expect, it, afterEach, beforeEach, vi } from 'vitest';
+import { describe, expect, it, afterEach, beforeEach, vi } from "vitest";
 
-import { render, screen } from '@testing-library/react';
-import { App } from './App';
+import { render, screen } from "@testing-library/react";
+import { App } from "./App";
 
-describe('App', () => {
+describe("App", () => {
   beforeEach(() => {
     vi.stubGlobal(
-      'fetch',
+      "fetch",
       vi.fn().mockResolvedValue({
         ok: true,
         json: async () => ({
-          status: 'ok',
-          timestamp: '2026-12-08T12:00:00.000Z',
+          status: "ok",
+          timestamp: "2026-12-08T12:00:00.000Z",
         }),
       }),
     );
@@ -21,19 +21,19 @@ describe('App', () => {
     vi.unstubAllGlobals();
   });
 
-  it('renders the application heading', () => {
+  it("renders the application heading", () => {
     render(<App />);
 
     expect(
-      screen.getByRole('heading', {
-        name: 'Monorepo starter',
+      screen.getByRole("heading", {
+        name: "Monorepo starter",
       }),
     ).toBeInTheDocument();
   });
 
-  it('displays the API health status', async () => {
+  it("displays the API health status", async () => {
     render(<App />);
 
-    expect(await screen.findByRole('status')).toHaveTextContent('API: ok');
+    expect(await screen.findByRole("status")).toHaveTextContent("API: ok");
   });
 });
